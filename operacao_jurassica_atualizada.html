@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142017">
+<meta name="description" content="Uma expedição confidencial em busca de uma descoberta extraordinária.">
+<title>Operação Jurássica — Arquivo confidencial</title>
+<style>
+:root{--night:#101711;--forest:#1b291f;--panel:#202e23;--moss:#82956e;--paper:#e7dcc2;--muted:#b7ad95;--gold:#c6a66b;--line:#71815e;--rose:#d39b91}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--paper);background:radial-gradient(ellipse at 50% -15%,#3b5038 0%,transparent 55%),linear-gradient(150deg,#111a13,#0b110d 72%);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;padding:28px 15px 20px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E")}
+main{width:100%;max-width:590px;margin:auto;position:relative}
+header{text-align:center;margin:3px 0 24px}
+.logo{font-size:39px;letter-spacing:7px;color:var(--moss);margin-bottom:10px}
+.eyebrow{font:10px/1.7 Arial,sans-serif;letter-spacing:2.7px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(27px,7vw,42px);font-weight:normal;letter-spacing:2px;margin:9px 0 6px}
+.subtitle{font-size:14px;color:var(--muted);font-style:italic}
+.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(40,56,42,.98),rgba(21,32,24,.99));border:1px solid var(--line);border-radius:5px;padding:clamp(22px,6vw,35px);box-shadow:0 18px 55px #0009,inset 0 0 35px #0002}
+.panel:before{content:"";position:absolute;inset:7px;border:1px solid #b4a47725;pointer-events:none}
+h2{font-size:clamp(24px,6vw,31px);font-weight:normal;color:#eadbb7;line-height:1.28;margin:12px 0}
+p{font-size:15px;line-height:1.85;color:#d6cdb8;margin:12px 0}
+.small{font:10px/1.7 Arial,sans-serif;letter-spacing:1.5px;color:var(--muted)}
+hr{border:0;border-top:1px solid #82956e55;margin:23px 0}
+.illustration{margin:18px auto 21px;min-height:112px;display:flex;align-items:center;justify-content:center;border-top:1px solid #82956e38;border-bottom:1px solid #82956e38;color:var(--moss);font-size:54px;letter-spacing:9px;background:radial-gradient(ellipse,#82956e16,transparent 70%)}
+button{width:100%;border:1px solid var(--gold);border-radius:2px;padding:15px 13px;margin-top:10px;cursor:pointer;background:linear-gradient(120deg,#536849,#71835e);color:#fff2d8;font:12px Arial,sans-serif;letter-spacing:1.7px;transition:.2s}
+button:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.65;cursor:default}
+input{width:100%;background:#111a13;border:1px solid #71815e;border-radius:2px;padding:15px;color:var(--paper);font:16px Georgia,serif;margin:12px 0 4px}
+input::placeholder{color:#918b77}
+.progress{display:flex;gap:8px;margin:18px 0 25px}
+.dot{height:4px;flex:1;background:#485344;transition:background .3s}
+.dot.done{background:var(--gold)}
+.feedback{min-height:25px;text-align:center;font-size:13px;color:var(--gold);margin-top:12px}
+.hidden{display:none!important}
+.stamp{display:inline-block;border:1px solid #b69b6577;padding:6px 9px;color:var(--gold);font:9px Arial,sans-serif;letter-spacing:2px;transform:rotate(-2deg)}
+.final{text-align:center}
+.heart{font-size:43px;color:var(--rose);margin:16px 0;animation:pulse 1.8s infinite}
+.final h2{font-size:clamp(27px,7vw,37px)}
+.final-message{font-style:italic;color:#e6d8b8}
+#surprise{animation:appear .8s ease}
+.note{font-size:12px;color:#a9a18d;font-style:italic}
+.dino-surprise{margin:22px auto 18px;padding:18px 12px 15px;max-width:390px;border:1px solid #c6a66b77;border-radius:8px;background:radial-gradient(ellipse at 50% 20%,#82956e26,transparent 72%),#10191188;animation:appear .9s ease both}
+.dino-stage{height:145px;position:relative;display:flex;align-items:center;justify-content:center}
+.dino-friend{font-size:104px;line-height:1;filter:drop-shadow(0 8px 5px #0006);animation:dino-enter .9s cubic-bezier(.2,.8,.2,1) both}
+.dino-rings{position:absolute;right:calc(50% - 105px);top:12px;font-size:35px;letter-spacing:-8px;transform:rotate(12deg);filter:drop-shadow(0 3px 3px #0008);animation:ring-pop 1.1s .45s ease both}
+.dino-caption{margin:4px 0 0!important;color:#e8d6aa!important;font-size:13px!important;font-style:italic;text-align:center}
+.music-wrap{margin:20px auto 4px;max-width:440px;padding:15px;border:1px solid #82956e66;background:#101711aa}
+.music-wrap .music-title{margin:0 0 10px;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.music-wrap iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:3px}
+@keyframes dino-enter{from{opacity:0;transform:translateY(28px) scale(.78)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ring-pop{0%{opacity:0;transform:translateY(16px) rotate(-12deg) scale(.4)}65%{opacity:1;transform:translateY(-5px) rotate(16deg) scale(1.2)}100%{opacity:1;transform:translateY(0) rotate(12deg) scale(1)}}
+footer{text-align:center;margin:20px 0 4px;color:#827c69;font:9px/1.8 Arial,sans-serif;letter-spacing:2px}
+@keyframes pulse{50%{transform:scale(1.1);text-shadow:0 0 18px #d39b9166}}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo" aria-hidden="true">✧ 🦴 ✧</div>
+  <div class="eyebrow">Departamento de Paleontologia</div>
+  <h1>OPERAÇÃO JURÁSSICA</h1>
+  <div class="subtitle">Arquivo confidencial nº 001 · Acesso restrito</div>
+</header>
+
+<section class="panel" id="intro">
+  <div class="stamp">ACESSO AUTORIZADO</div>
+  <div class="illustration" aria-hidden="true">𓆙　🦕　𓆙</div>
+  <div class="eyebrow">Registro de expedição · Relatório especial</div>
+  <h2>Uma descoberta extraordinária...</h2>
+  <p>Algumas descobertas mudam a maneira como enxergamos o mundo. A minha aconteceu quando encontrei você.</p>
+  <p>Uma pequena expedição foi preparada especialmente para você. Três enigmas sobre o mundo dos dinossauros guardam uma mensagem que merece ser descoberta com calma.</p>
+  <hr>
+  <p class="small">CLASSIFICAÇÃO: CONFIDENCIAL &nbsp;·&nbsp; MISSÃO: INVESTIGAR</p>
+  <button id="startBtn">INICIAR INVESTIGAÇÃO</button>
+  <p class="note" style="text-align:center">Dica: leia as pistas com atenção. Você consegue! ✦</p>
+</section>
+
+<section class="panel hidden" id="game" aria-live="polite">
+  <div class="eyebrow" id="stage">Escavação 01</div>
+  <div class="progress" aria-label="Progresso da investigação">
+    <div class="dot" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div>
+  </div>
+  <div class="illustration" id="fossil" aria-hidden="true">🦴　✧　🦴</div>
+  <h2 id="questionTitle"></h2>
+  <p id="question"></p>
+  <label class="small" for="answer">IDENTIFICAÇÃO DA DESCOBERTA</label>
+  <input id="answer" placeholder="Digite sua resposta..." autocomplete="off" autocapitalize="none">
+  <button id="checkBtn">CONFIRMAR RESPOSTA</button>
+  <div class="feedback" id="feedback" role="status"></div>
+</section>
+
+<section class="panel final hidden" id="ending">
+  <div class="stamp">RELATÓRIO FINAL</div>
+  <div class="illustration" aria-hidden="true">🦕　✧　♥</div>
+  <div class="eyebrow">A última descoberta</div>
+  <h2>A maior descoberta não estava enterrada.</h2>
+  <p>Depois de milhões de anos, inúmeras espécies e incontáveis mistérios, nossa investigação chegou à sua última descoberta.</p>
+  <p class="final-message">Entre todas as maravilhas que existem neste mundo, conhecer você se tornou uma das minhas favoritas. E eu gostaria de descobrir tudo o que ainda podemos viver, um capítulo de cada vez.</p>
+  <hr>
+  <p>Por isso, tenho uma pergunta muito especial...</p>
+  <div class="heart" aria-hidden="true">♥</div>
+  <h2>Bianca Profiti Campi,<br>você aceita namorar comigo?</h2>
+  <p class="small">ESTA É, SEM DÚVIDAS, A DESCOBERTA MAIS IMPORTANTE DESTA EXPEDIÇÃO.</p>
+  <button id="yesBtn">SIM, EU ACEITO ♥</button>
+  <div id="surprise" class="hidden">
+    <hr>
+    <div class="eyebrow">Missão extra desbloqueada</div>
+    <h2>Uma última missão...</h2>
+    <p>A investigação pode ter terminado, mas a surpresa não acaba aqui.</p>
+    <p class="final-message">Existe uma surpresa presencial esperando por você. Guarde este momento e procure quem preparou tudo isso — ainda há uma parte dessa história para viver fora da tela. ♥</p>
+    <div class="dino-surprise" aria-label="Um dinossaurinho apareceu trazendo duas alianças">
+      <div class="dino-stage" aria-hidden="true">
+        <span class="dino-friend">🦖</span>
+        <span class="dino-rings">💍💍</span>
+      </div>
+      <p class="dino-caption">“Entrega especial do departamento jurássico!”</p>
+    </div>
+    <div class="music-wrap">
+      <p class="music-title">♪ Nossa trilha sonora</p>
+      <iframe id="musicPlayer" title="Música especial" src="" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="note">A música começa quando a surpresa é revelada. ♥</p>
+    </div>
+    <p class="small">FIM DO ARQUIVO · O COMEÇO DA NOSSA HISTÓRIA</p>
+  </div>
+</section>
+<footer>EXPEDIÇÃO · ARQUIVO PRESERVADO · OPERAÇÃO JURÁSSICA</footer>
+</main>
+<script>
+const puzzles=[
+ {title:"O gigante de três chifres",question:"Sou um dinossauro herbívoro, tenho três chifres na cabeça e uma grande gola óssea. Quem sou eu?",answers:["triceratops"],icon:"🦕"},
+ {title:"O rei dos predadores",question:"Sou famoso pelos braços curtinhos, dentes enormes e por ser um dos grandes predadores do período Cretáceo. Quem sou eu?",answers:["t rex","trex","tiranossauro rex","tiranossauro","tyrannosaurus rex"],icon:"🦖"},
+ {title:"O período dos gigantes",question:"Meu nome é associado ao título desta aventura: foi uma era geológica muito conhecida pelos dinossauros. Qual é o meu nome?",answers:["jurassico","periodo jurassico"],icon:"🦴"}
+];
+let current=0;
+const $=id=>document.getElementById(id);
+function normalize(s){return s.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,!?-]/g,"").trim().replace(/\s+/g," ")}
+function showPuzzle(){
+ const p=puzzles[current];$("stage").textContent="Escavação 0"+(current+1);
+ $("questionTitle").textContent=p.title;$("question").textContent=p.question;
+ $("fossil").textContent=p.icon+"　✧　🦴";$("answer").value="";$("feedback").textContent="";
+ for(let i=0;i<3;i++)$("d"+i).classList.toggle("done",i<current);
+ $("checkBtn").disabled=false;$("answer").focus({preventScroll:true});
+}
+$("startBtn").addEventListener("click",()=>{$("intro").classList.add("hidden");$("game").classList.remove("hidden");showPuzzle();});
+function check(){
+ const value=normalize($("answer").value);
+ if(!value){$("feedback").textContent="Escreva uma resposta para continuar.";return}
+ const ok=puzzles[current].answers.some(a=>normalize(a)===value);
+ if(!ok){$("feedback").textContent="Ainda não! Releia a pista e tente novamente. ✦";return}
+ $("feedback").textContent="Descoberta confirmada! Fóssil identificado. ✧";$("checkBtn").disabled=true;
+ window.setTimeout(()=>{current++;if(current<puzzles.length)showPuzzle();else{$("game").classList.add("hidden");$("ending").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}},750);
+}
+$("checkBtn").addEventListener("click",check);
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("checkBtn").disabled)check();});
+$("yesBtn").addEventListener("click",()=>{
+  $("surprise").classList.remove("hidden");
+  $("yesBtn").textContent="MISSÃO CONCLUÍDA ♥";
+  $("yesBtn").disabled=true;
+  // A música é carregada após o clique para permitir o início pelo próprio gesto da pessoa.
+  $("musicPlayer").src="https://www.youtube-nocookie.com/embed/teweEMGbFac?autoplay=1&playsinline=1&rel=0";
+  $("surprise").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+</script>
+</body>
+</html>
